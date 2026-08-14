@@ -5,11 +5,21 @@ metadata:
   type: project
 ---
 
-As of 2026-08-13, `terraform/` contains only main.tf, variables.tf, providers.tf,
-backend.tf, outputs.tf — S3 (private, OAC-based) + CloudFront distribution only.
-No IAM roles, no GitHub OIDC provider/trust policy, no CI/CD IAM files exist yet
-(CI/CD has not been scaffolded via `/scaffold-cicd`). backend.tf's S3/DynamoDB
+As of 2026-08-14 (re-confirmed, unchanged from 2026-08-13), `terraform/`
+contains only main.tf, variables.tf, providers.tf, backend.tf, outputs.tf —
+S3 (private, OAC-based) + CloudFront distribution only. No IAM roles, no
+GitHub OIDC provider/trust policy, no CI/CD IAM files exist yet (CI/CD has
+not been scaffolded via `/scaffold-cicd`). backend.tf's S3/DynamoDB
 remote-state block is intentionally commented out pending bootstrap.
+
+However, `.github/workflows/deploy.yml` already exists and is *not* just a
+placeholder — it references a live IAM role ARN, live S3 bucket name, and
+live CloudFront distribution ID, none of which correspond to what the
+current Terraform config would produce (see naming-mismatch note in
+[[recurring-findings]]). So while IAM/OIDC is absent from Terraform, it is
+NOT absent from the deployed environment — the two-phase rollout assumption
+(no IAM findings until `/scaffold-cicd` runs) needs a caveat: check
+`.github/workflows/` too, since it can get ahead of the Terraform scaffolding.
 
 **Why:** The project's CLAUDE.md documents a two-phase rollout — Terraform
 scaffolding first (`/scaffold-terraform`), CI/CD + OIDC IAM role second

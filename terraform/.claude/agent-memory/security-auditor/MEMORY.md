@@ -1,4 +1,4 @@
 # Security Auditor Memory Index
 
-- [Infra scaffolding state](infra_scaffolding_state.md) — as of 2026-08-13, only S3+CloudFront exist; no IAM/OIDC files yet
-- [Recurring findings pattern](recurring_findings.md) — repo consistently omits S3 SSE encryption and CloudFront response security headers policy
+- [Infra scaffolding state](infra_scaffolding_state.md) — as of 2026-08-14, only S3+CloudFront in TF; no IAM/OIDC .tf, but deploy.yml already hardcodes live role/bucket/CF IDs
+- [Recurring findings pattern](recurring_findings.md) — SSE now fixed (2026-08-14); still open: headers policy, versioning, logging, WAF, OIDC not in TF, hardcoded ARNs in workflow, backend not codified, TF/live-infra naming mismatch

@@ -1,0 +1,3 @@
+- [OIDC/IAM not in Terraform](oidc_iam_gap.md) — GitHub deploy role is unmanaged by IaC; can't verify trust policy scoping, treat as critical gap each audit
+- [Hardcoded IDs in workflow](hardcoded_ids_workflow.md) — account ID/role ARN/bucket/distribution ID hardcoded in .github/workflows/deploy.yml, not terraform/
+- [Baseline TF gaps snapshot](baseline_tf_gaps.md) — recurring missing controls in terraform/main.tf as of 2026-08-14 (encryption, versioning, logging, WAF)
