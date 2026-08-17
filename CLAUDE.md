@@ -9,10 +9,10 @@ Static HTML/CSS portfolio website deployed to AWS using S3 + CloudFront, provisi
 ## Architecture
 
 ### Application (Static Site)
-- **index.html** — Single-page portfolio (About, Services, Courses, Books, Community, Contact)
-- **style.css** — All styling (~1145 lines), mobile-first responsive (breakpoints: 900px, 768px, 600px)
+- **index.html** — Single-page profile site for Ramon Rossi (Home, About, Experience, Skills, Education, Contact)
+- **style.css** — All styling, mobile-first responsive (breakpoints: 900px, 768px, 600px); dark cloud-themed palette with inline SVG logo/hero graphics (no image assets required for branding)
 - **privacy.html / terms.html** — Standalone pages with inline styles
-- **images/** — Static assets (logo, profile, course thumbnails, hero background)
+- **images/** — Static assets (currently empty; hero and logo are inline SVG/CSS, no external images needed)
 - Pure HTML5 + CSS3, no JavaScript, no build step
 
 ### Infrastructure (`terraform/`)
