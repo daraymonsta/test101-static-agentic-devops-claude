@@ -6,7 +6,7 @@
         "run",
         "-i",
         "--rm",
-        "-v", "/c/Users/RamonRossi/github/pravin-agentic-devops-claude/terraform:/workspace",
+        "-v", "/c/Users/RamonRossi/github/test101-static-agentic-devops-claude/terraform:/workspace",
         "-w", "/workspace",
         "hashicorp/terraform-mcp-server"
       ]
