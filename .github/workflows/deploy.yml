@@ -1,4 +1,4 @@
-name: Deploy
+name: Deploy static site
 
 on:
   push:
@@ -11,7 +11,6 @@ permissions:
 
 jobs:
   deploy:
-    name: Sync to S3 + Invalidate CloudFront
     runs-on: ubuntu-latest
 
     steps:
@@ -21,23 +20,23 @@ jobs:
       - name: Configure AWS credentials (OIDC)
         uses: aws-actions/configure-aws-credentials@v4
         with:
-          role-to-assume: arn:aws:iam::533267262133:role/github-actions-deploy
-          aws-region: eu-north-1
+          role-to-assume: arn:aws:iam::135928476890:role/rr-test101-claude-prod-github-actions-deploy
+          aws-region: eu-west-1
 
       - name: Sync site to S3
         run: |
-          aws s3 sync . s3://pravinmishradmi-site-production \
-            --delete \
+          aws s3 sync . s3://rr-test101-claude-prod-site \
+            --exclude "terraform/*" \
             --exclude ".git/*" \
             --exclude ".github/*" \
-            --exclude ".claude/*" \
-            --exclude "terraform/*" \
-            --exclude ".mcp.json" \
             --exclude "*.md" \
-            --exclude "CLAUDE.md"
+            --exclude ".claude/*" \
+            --exclude ".cursor/*" \
+            --exclude ".mcp.json" \
+            --delete
 
       - name: Invalidate CloudFront cache
         run: |
           aws cloudfront create-invalidation \
-            --distribution-id E3V6O6MRE2E21P \
+            --distribution-id E157HGGJ3M8U54 \
             --paths "/*"

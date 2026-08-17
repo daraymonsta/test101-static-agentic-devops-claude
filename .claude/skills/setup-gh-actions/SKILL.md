@@ -1,7 +1,7 @@
 ---
 name: setup-gh-actions
 description: Review and validate the GitHub Actions workflow, or create one from scratch
-argument-hint: [create|validate]
+argument-hint: "[create|validate]"
 allowed-tools: Read, Write, Grep, Glob
 disable-model-invocation: true
 ---
