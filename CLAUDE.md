@@ -65,10 +65,12 @@ project-scope                        → Background knowledge: AWS service const
 ## Commands
 
 ```bash
-# Terraform
-cd terraform && terraform init
-cd terraform && terraform plan
-cd terraform && terraform apply
+# Terraform — use -chdir, not `cd terraform && ...`: cd changes the session's
+# persistent working directory for every subsequent command, including hook
+# and statusLine subprocess spawning, which breaks their relative script paths.
+terraform -chdir=terraform init
+terraform -chdir=terraform plan
+terraform -chdir=terraform apply
 
 # Local preview
 open index.html
@@ -85,6 +87,7 @@ aws s3 sync . s3://$BUCKET_NAME --exclude "terraform/*" --exclude ".git/*" --exc
 
 ## Conventions
 - Terraform files use `terraform/` directory with standard layout (main.tf, variables.tf, outputs.tf)
+- Run Terraform via `terraform -chdir=terraform <command>`, never `cd terraform && terraform <command>` — see Commands above
 - GitHub Actions uses OIDC — no stored AWS access keys
 - All infrastructure changes go through Terraform — never modify AWS resources manually
 - Site content changes deploy automatically via GitHub Actions on push to main

@@ -2,12 +2,12 @@
   "alwaysThinkingEnabled": true,
   "permissions": {
     "allow": [
-      "Bash(cd terraform && terraform init*)",
-      "Bash(cd terraform && terraform plan*)",
-      "Bash(cd terraform && terraform output*)",
-      "Bash(cd terraform && terraform show*)",
-      "Bash(cd terraform && terraform fmt*)",
-      "Bash(cd terraform && terraform validate*)",
+      "Bash(terraform -chdir=terraform init*)",
+      "Bash(terraform -chdir=terraform plan*)",
+      "Bash(terraform -chdir=terraform output*)",
+      "Bash(terraform -chdir=terraform show*)",
+      "Bash(terraform -chdir=terraform fmt*)",
+      "Bash(terraform -chdir=terraform validate*)",
       "Bash(aws s3 ls*)",
       "Bash(aws cloudfront get-distribution*)",
       "Bash(aws sts get-caller-identity)"
@@ -23,7 +23,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "\"C:\\Program Files\\Git\\bin\\bash.exe\" .claude/hooks/user-prompt-guard.sh"
+            "command": "bash .claude/hooks/user-prompt-guard.sh"
           }
         ]
       }
@@ -34,7 +34,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "\"C:\\Program Files\\Git\\bin\\bash.exe\" .claude/hooks/pre-tool-guard.sh"
+            "command": "bash .claude/hooks/pre-tool-guard.sh"
           }
         ]
       }
@@ -45,7 +45,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "\"C:\\Program Files\\Git\\bin\\bash.exe\" .claude/hooks/post-tool-logger.sh"
+            "command": "bash .claude/hooks/post-tool-logger.sh"
           }
         ]
       }
@@ -53,6 +53,6 @@
   },
   "statusLine": {
     "type": "command",
-    "command": "\"C:\\Program Files\\Git\\bin\\bash.exe\" .claude/scripts/status-line.sh"
+    "command": "bash .claude/scripts/status-line.sh"
   }
 }
