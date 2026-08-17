@@ -2,6 +2,15 @@
 # GitHub OIDC provider + IAM role for keyless CI/CD auth (deploy.yml)
 # ---------------------------------------------------------------------------
 
+locals {
+  # GitHub's numeric IDs for this owner/repo, used below to also accept the
+  # immutable ID-based subject format (repos created after 2026-07-15 use
+  # this by default instead of the legacy name-only format):
+  # https://docs.github.com/en/actions/reference/security/oidc#immutable-subject-claims
+  github_owner_id = "77724137"
+  github_repo_id  = "1337120430"
+}
+
 data "tls_certificate" "github" {
   url = "https://token.actions.githubusercontent.com/.well-known/openid-configuration"
 }
@@ -33,7 +42,10 @@ data "aws_iam_policy_document" "github_trust" {
     condition {
       test     = "StringEquals"
       variable = "token.actions.githubusercontent.com:sub"
-      values   = ["repo:${var.github_repo}:ref:refs/heads/main"]
+      values = [
+        "repo:${var.github_repo}:ref:refs/heads/main",                                                                                                   # legacy name-based format
+        "repo:${split("/", var.github_repo)[0]}@${local.github_owner_id}/${split("/", var.github_repo)[1]}@${local.github_repo_id}:ref:refs/heads/main", # immutable ID-based format
+      ]
     }
   }
 }
